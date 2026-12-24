@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioPotret AI — Potret Profesional untuk CV, Bisnis & Personal Branding</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F8F7F4',
+            surface: '#FFFFFF',
+            ink: '#141413',
+            muted: '#6B7280',
+            accent: '#1E40AF',
+            'accent-hover': '#1D4ED8',
+            line: '#E5E7EB',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #141413;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1E40AF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1E40AF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    /* Subtle scrollbar for sidebar */
+    .studio-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 9999px;
+    }
+    /* Checkerboard pattern for transparent areas if any */
+    .preview-stage-bg {
+      background-image:
+        linear-gradient(45deg, #ECEAE4 25%, transparent 25%),
+        linear-gradient(-45deg, #ECEAE4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ECEAE4 75%),
+        linear-gradient(-45deg, transparent 75%, #ECEAE4 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-lg leading-tight tracking-tight text-ink">StudioPotret <span class="text-accent">AI</span></h1>
+          <p class="text-[11px] text-muted hidden sm:block">Potret profesional siap pakai untuk CV, LinkedIn & branding personal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          100% Client-Side • Privat
+        </span>
+        <button id="btnResetTop" type="button" class="text-xs sm:text-sm font-medium text-ink/80 hover:text-ink bg-canvas hover:bg-gray-200/70 border border-line px-3 py-1.5 rounded-lg transition">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- PANEL KONTROL (KIRI) -->
+      <aside class="lg:col-span-5 xl:col-span-4 space-y-4 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto studio-scroll lg:pr-1">
+
+        <!-- 1. Upload & Sampel Instan -->
+        <section class="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-sm text-ink">1. Foto Sumber</h2>
+            <span class="text-[11px] text-muted">JPG, PNG, WEBP • Maks 10 MB</span>
+          </div>
+
+          <label id="dropZone" for="fileInput" class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 hover:border-accent bg-canvas/70 hover:bg-blue-50/40 rounded-xl p-4 text-center cursor-pointer transition">
+            <svg class="w-7 h-7 text-accent mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span class="text-xs font-semibold text-ink">Klik atau seret foto ke sini</span>
+            <span class="text-[11px] text-muted mt-0.5">Diproses langsung di perangkat Anda</span>
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+          </label>
+
+          <div class="mt-3">
+            <p class="text-[11px] font-medium text-muted mb-2">Atau coba foto sampel bawaan:</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-sample="0" class="sample-btn group border border-line hover:border-accent rounded-lg p-1.5 bg-canvas transition flex flex-col items-center">
+                <div class="w-full h-11 rounded overflow-hidden mb-1 bg-slate-200 flex items-center justify-center">
+                  <img id="sampleThumb0" alt="Sampel Pria" class="w-full h-full object-cover" />
+                </div>
+                <span class="text-[11px] font-medium text-ink group-hover:text-accent">Eksekutif</span>
+              </button>
+              <button type="button" data-sample="1" class="sample-btn group border border-line hover:border-accent rounded-lg p-1.5 bg-canvas transition flex flex-col items-center">
+                <div class="w-full h-11 rounded overflow-hidden mb-1 bg-amber-100 flex items-center justify-center">
+                  <img id="sampleThumb1" alt="Sampel Wanita" class="w-full h-full object-cover" />
+                </div>
+                <span class="text-[11px] font-medium text-ink group-hover:text-accent">Founder</span>
+              </button>
+              <button type="button" data-sample="2" class="sample-btn group border border-line hover:border-accent rounded-lg p-1.5 bg-canvas transition flex flex-col items-center">
+                <div class="w-full h-11 rounded overflow-hidden mb-1 bg-blue-100 flex items-center justify-center">
+                  <img id="sampleThumb2" alt="Sampel Formal" class="w-full h-full object-cover" />
+                </div>
+                <span class="text-[11px] font-medium text-ink group-hover:text-accent">Formal</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Preset Kebutuhan (1-Klik) -->
+        <section class="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-sm">
+          <h2 class="font-display font-bold text-sm text-ink mb-3">2. Preset Kebutuhan (1-Klik)</h2>
+          <div class="grid grid-cols-2 gap-2" id="presetGrid">
+            <button type="button" data-preset="cv" class="preset-btn text-left p-2.5 rounded-xl border border-accent bg-blue-50/70 transition">
+              <div class="text-xs font-bold text-accent">CV / LinkedIn</div>
+              <div class="text-[10px] text-muted mt-0.5">Terang merata, abu lembut</div>
+            </button>
+            <button type="button" data-preset="executive" class="preset-btn text-left p-2.5 rounded-xl border border-line hover:border-gray-300 bg-white transition">
+              <div class="text-xs font-bold text-ink">Executive / Bisnis</div>
+              <div class="text-[10px] text-muted mt-0.5">Kontras elegan & tegas</div>
+            </button>
+            <button type="button" data-preset="branding" class="preset-btn text-left p-2.5 rounded-xl border border-line hover:border-gray-300 bg-white transition">
+              <div class="text-xs font-bold text-ink">Personal Branding</div>
+              <div class="text-[10px] text-muted mt-0.5">Hangat & natural</div>
+            </button>
+            <button type="button" data-preset="formal" class="preset-btn text-left p-2.5 rounded-xl border border-line hover:border-gray-300 bg-white transition">
+              <div class="text-xs font-bold text-ink">Pas Foto Formal</div>
+              <div class="text-[10px] text-muted mt-0.5">Rasio 2:3 & latar solid</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Kontrol Studio Real-Time -->
+        <section class="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-sm space-y-5">
+          <h2 class="font-display font-bold text-sm text-ink">3. Kontrol Studio</h2>
+
+          <!-- Latar Belakang -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-semibold text-ink">Latar Belakang Studio</label>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-muted cursor-pointer">
+                <input id="bgBlurToggle" type="checkbox" class="rounded border-gray-300 text-accent focus:ring-accent" />
+                Blur halus
+              </label>
+            </div>
+            <div class="grid grid-cols-4 gap-2" id="bgSwatches">
+              <button type="button" data-bg="original" class="bg-btn px-2 py-1.5 rounded-lg border border-accent text-[11px] font-medium text-accent bg-blue-50">Asli</button>
+              <button type="button" data-bg="#E5E7EB" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-gray-700" style="background:#E5E7EB">Abu</button>
+              <button type="button" data-bg="#FFFFFF" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-gray-700" style="background:#FFFFFF">Putih</button>
+              <button type="button" data-bg="#1E3A8A" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-white" style="background:#1E3A8A">Biru</button>
+              <button type="button" data-bg="#B91C1C" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-white" style="background:#B91C1C">Merah</button>
+              <button type="button" data-bg="#EFECE6" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-stone-700" style="background:#EFECE6">Beige</button>
+              <button type="button" data-bg="#1F2937" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-white" style="background:#1F2937">Gelap</button>
+              <button type="button" data-bg="gradient" class="bg-btn h-8 rounded-lg border border-line flex items-center justify-center text-[10px] font-medium text-white" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6)">Gradasi</button>
+            </div>
+            <p class="text-[10px] text-muted mt-1.5">Catatan: Ganti latar memakai *vignette/studio blend* ringan agar menyatu di browser.</p>
+          </div>
+
+          <!-- Pencahayaan & Koreksi -->
+          <div class="space-y-3 pt-1 border-t border-line">
+            <h3 class="text-xs font-semibold text-ink">Pencahayaan & Koreksi</h3>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-gray-700">Exposure / Brightness</span>
+                <span id="valBrightness" class="font-medium text-accent tabular-nums">100%</span>
+              </div>
+              <input id="ctrlBrightness" type="range" min="60" max="150" value="100" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-gray-700">Contrast</span>
+                <span id="valContrast" class="font-medium text-accent tabular-nums">100%</span>
+              </div>
+              <input id="ctrlContrast" type="range" min="70" max="150" value="100" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-gray-700">Warmth (Suhu Warna)</span>
+                <span id="valWarmth" class="font-medium text-accent tabular-nums">0</span>
+              </div>
+              <input id="ctrlWarmth" type="range" min="-30" max="30" value="0" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-gray-700">Clarity / Sharpness</span>
+                <span id="valClarity" class="font-medium text-accent tabular-nums">0%</span>
+              </div>
+              <input id="ctrlClarity" type="range" min="0" max="100" value="0" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-gray-700">Soft Skin Smoothing</span>
+                <span id="valSmooth" class="font-medium text-accent tabular-nums">0%</span>
+              </div>
+              <input id="ctrlSmooth" type="range" min="0" max="100" value="0" />
+            </div>
+          </div>
+
+          <!-- Framing & Crop -->
+          <div class="space-y-3 pt-2 border-t border-line">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold text-ink">Framing & Rasio Crop</h3>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-muted cursor-pointer">
+                <input id="guideToggle" type="checkbox" class="rounded border-gray-300 text-accent focus:ring-accent" />
+                Panduan mata
+              </label>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="ratioGrid">
+              <button type="button" data-ratio="1:1" class="ratio-btn py-1.5 rounded-lg border border-accent bg-blue-50 text-accent text-xs font-semibold">1:1</button>
+              <button type="button" data-ratio="3:4" class="ratio-btn py-1.5 rounded-lg border border-line bg-white text-ink text-xs font-semibold">3:4</button>
+              <button type="button" data-ratio="4:5" class="ratio-btn py-1.5 rounded-lg border border-line bg-white text-ink text-xs font-semibold">4:5</button>
+              <button type="button" data-ratio="2:3" class="ratio-btn py-1.5 rounded-lg border border-line bg-white text-ink text-xs font-semibold">2:3</button>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-gray-700">Zoom Framing</span>
+                <span id="valZoom" class="font-medium text-accent tabular-nums">100%</span>
+              </div>
+              <input id="ctrlZoom" type="range" min="100" max="220" value="100" />
+            </div>
+            <p class="text-[10px] text-muted">Tips: Geser posisi foto langsung di kanvas pratinjau untuk merapikan *framing*.</p>
+          </div>
+
+          <!-- Pakaian / Gaya (Simulasi & Prompt Builder) -->
+          <div class="pt-2 border-t border-line">
+            <h3 class="text-xs font-semibold text-ink mb-2">Gaya Pakaian (Simulasi & Prompt)</h3>
+            <div class="flex flex-wrap gap-1.5" id="styleTags">
+              <button type="button" data-style="Jas Navy Formal" class="style-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-accent bg-blue-50 text-accent">Jas Navy</button>
+              <button type="button" data-style="Blazer Minimalis" class="style-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-line bg-white text-ink">Blazer Minimalis</button>
+              <button type="button" data-style="Kemeja Putih Rapi" class="style-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-line bg-white text-ink">Kemeja Putih</button>
+              <button type="button" data-style="Smart Casual Modern" class="style-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-line bg-white text-ink">Smart Casual</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- STUDIO PRATINJAU & EKSPOR (KANAN) -->
+      <div class="lg:col-span-7 xl:col-span-8 space-y-5">
+
+        <!-- Stage Before / After -->
+        <section class="bg-surface border border-line rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-base text-ink">Pratinjau Studio (Before / After)</h2>
+              <p class="text-xs text-muted">Geser garis pemisah di tengah untuk membandingkan asli vs hasil olahan</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-medium">
+              <button id="btnToggleGrid" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-line bg-canvas hover:border-accent hover:text-accent text-ink transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                </svg>
+                Grid 4-Preset
+              </button>
+              <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 hidden sm:inline">Kiri: Asli</span>
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-accent hidden sm:inline">Kanan: Studio</span>
+            </div>
+          </div>
+
+          <!-- Canvas Wrapper -->
+          <div id="singlePreviewStage" class="w-full preview-stage-bg rounded-xl p-4 sm:p-6 flex items-center justify-center border border-line overflow-hidden">
+            <div id="previewContainer" class="relative overflow-hidden rounded-lg shadow-md cursor-move select-none bg-white">
+              <!-- Canvas After (Hasil Studio) -->
+              <canvas id="canvasAfter" class="block w-full h-full"></canvas>
+              <!-- Canvas Before (Asli, di-clip dari kiri) -->
+              <canvas id="canvasBefore" class="absolute inset-0 block w-full h-full pointer-events-none"></canvas>
+              <div id="guideOverlay" class="hidden absolute inset-0 pointer-events-none">
+                <div class="absolute inset-x-0 top-[36%] border-t border-dashed border-amber-400/90 flex justify-end pr-2">
+                  <span class="text-[9px] font-semibold bg-amber-500 text-white px-1.5 py-0.5 rounded -mt-3">Garis Mata</span>
+                </div>
+                <div class="absolute inset-x-0 top-[74%] border-t border-dashed border-sky-400/90 flex justify-end pr-2">
+                  <span class="text-[9px] font-semibold bg-sky-600 text-white px-1.5 py-0.5 rounded -mt-3">Batas Bahu</span>
+                </div>
+                <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-white/60"></div>
+              </div>
+              <!-- Split Divider Line & Handle -->
+              <div id="splitLine" class="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.45)] pointer-events-none" style="left: 50%;">
+                <div id="splitHandle" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-accent shadow-md border border-gray-200 flex items-center justify-center pointer-events-auto cursor-ew-resize" title="Geser untuk membandingkan Before / After">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode Grid 4-Preset (Tersembunyi secara default) -->
+          <div id="gridPreviewStage" class="hidden w-full preview-stage-bg rounded-xl p-4 border border-line">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="presetGridCards"></div>
+            <p class="text-[11px] text-muted text-center mt-3">Klik salah satu hasil preset di atas untuk langsung membukanya di editor utama.</p>
+          </div>
+
+          <!-- Panel Ekspor -->
+          <div class="mt-5 pt-4 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <label for="exportFormat" class="text-xs font-medium text-muted">Format:</label>
+                <select id="exportFormat" class="text-xs font-medium bg-canvas border border-line rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-accent">
+                  <option value="image/png">PNG</option>
+                  <option value="image/jpeg">JPG</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="exportSize" class="text-xs font-medium text-muted">Resolusi:</label>
+                <select id="exportSize" class="text-xs font-medium bg-canvas border border-line rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-accent">
+                  <option value="1080">1080px</option>
+                  <option value="2048" selected>2048px (HD)</option>
+                  <option value="original">Asli</option>
+                </select>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs text-ink cursor-pointer">
+                <input id="watermarkToggle" type="checkbox" class="rounded border-gray-300 text-accent focus:ring-accent" />
+                Watermark halus
+              </label>
+            </div>
+
+            <button id="btnDownload" type="button" class="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-[0.99]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              Unduh Hasil
+            </button>
+          </div>
+        </section>
+
+        <!-- Panel AI Prompt Generator (ID & EN) -->
+        <section class="bg-surface border border-line rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-display font-bold text-base text-ink">AI Prompt Generator (Siap Salin)</h2>
+              <p class="text-xs text-muted">Otomatis tersusun sesuai preset & gaya pilihan untuk model *image-to-image* / editing AI eksternal</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-canvas p-0.5 border border-line">
+              <button type="button" data-lang="id" class="prompt-lang-btn px-3 py-1 rounded-md text-xs font-semibold bg-white text-accent shadow-sm">ID</button>
+              <button type="button" data-lang="en" class="prompt-lang-btn px-3 py-1 rounded-md text-xs font-semibold text-muted hover:text-ink">EN</button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <textarea id="promptOutput" readonly rows="4" class="w-full text-xs sm:text-sm leading-relaxed text-ink bg-canvas border border-line rounded-xl p-3.5 pr-24 focus:outline-none focus:border-accent resize-none"></textarea>
+            <button id="btnCopyPrompt" type="button" class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-white hover:bg-blue-50 text-accent border border-line hover:border-accent text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Salin
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Transparansi -->
+  <footer class="mt-auto border-t border-line bg-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <p>
+        <strong class="text-ink">Privasi & Transparansi:</strong> Seluruh pemrosesan koreksi, *framing*, dan ekspor berjalan 100% di *browser* (*client-side*) tanpa mengunggah foto ke server mana pun. Untuk transformasi wajah/pakaian generatif penuh, gunakan *prompt* di atas pada alat AI yang mendukung.
+      </p>
+      <span class="shrink-0 font-medium text-ink/70">© StudioPotret AI</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMsg">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // State Aplikasi StudioPotret AI
+    // ==============================
+    const state = {
+      image: new Image(),
+      preset: 'cv',
+      viewMode: 'single', // 'single' | 'grid'
+      bg: 'original',
+      bgBlur: false,
+      brightness: 100,
+      contrast: 100,
+      warmth: 0,
+      clarity: 0,
+      smooth: 0,
+      ratio: '1:1',
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      styleTag: 'Jas Navy Formal',
+      promptLang: 'id',
+      splitPos: 0.5, // 0..1
+      isDraggingPan: false,
+      isDraggingSplit: false,
+      dragStartX: 0,
+      dragStartY: 0,
+    };
+
+    // Preset 1-Klik
+    const PRESETS = {
+      cv: {
+        name: 'CV / LinkedIn',
+        bg: '#E5E7EB',
+        bgBlur: false,
+        brightness: 108,
+        contrast: 106,
+        warmth: -2,
+        clarity: 20,
+        smooth: 20,
+        ratio: '1:1',
+        styleTag: 'Jas Navy Formal',
+      },
+      executive: {
+        name: 'Executive / Bisnis',
+        bg: '#1F2937',
+        bgBlur: true,
+        brightness: 102,
+        contrast: 118,
+        warmth: -5,
+        clarity: 35,
+        smooth: 15,
+        ratio: '3:4',
+        styleTag: 'Blazer Minimalis',
+      },
+      branding: {
+        name: 'Personal Branding',
+        bg: '#EFECE6',
+        bgBlur: true,
+        brightness: 106,
+        contrast: 108,
+        warmth: 12,
+        clarity: 25,
+        smooth: 30,
+        ratio: '4:5',
+        styleTag: 'Smart Casual Modern',
+      },
+      formal: {
+        name: 'Pas Foto Formal',
+        bg: '#1E3A8A',
+        bgBlur: false,
+        brightness: 104,
+        contrast: 104,
+        warmth: 0,
+        clarity: 15,
+        smooth: 15,
+        ratio: '2:3',
+        styleTag: 'Kemeja Putih Rapi',
+      },
+    };
+
+    // Elemen DOM
+    const canvasAfter = document.getElementById('canvasAfter');
+    const canvasBefore = document.getElementById('canvasBefore');
+    const ctxAfter = canvasAfter.getContext('2d');
+    const ctxBefore = canvasBefore.getContext('2d');
+    const previewContainer = document.getElementById('previewContainer');
+    const splitLine = document.getElementById('splitLine');
+    const splitHandle = document.getElementById('splitHandle');
+    const guideOverlay = document.getElementById('guideOverlay');
+    const promptOutput = document.getElementById('promptOutput');
+
+    // Membuat 3 foto sampel SVG data URL agar bisa langsung diuji offline
+    function createSampleSvg(bg1, bg2, suitColor, shirtColor, skinColor, hairColor, label) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="960" fill="url(#g)"/>
+          <circle cx="400" cy="360" r="150" fill="${bg1}" opacity="0.25"/>
+          <!-- Bahu & Jas -->
+          <path d="M120 960 C130 690, 260 610, 400 610 C540 610, 670 690, 680 960 Z" fill="${suitColor}"/>
+          <!-- Kemeja -->
+          <path d="M320 610 L400 780 L480 610 Z" fill="${shirtColor}"/>
+          <!-- Leher -->
+          <rect x="352" y="510" width="96" height="120" rx="40" fill="${skinColor}"/>
+          <!-- Kepala -->
+          <ellipse cx="400" cy="370" rx="135" ry="165" fill="${skinColor}"/>
+          <!-- Rambut -->
+          <path d="M262 340 C260 190, 540 190, 538 340 C515 260, 440 245, 360 255 C300 265, 275 300, 262 340 Z" fill="${hairColor}"/>
+          <!-- Mata & Senyum -->
+          <circle cx="348" cy="365" r="12" fill="#1F2937"/>
+          <circle cx="452" cy="365" r="12" fill="#1F2937"/>
+          <path d="M352 440 Q400 478 448 440" fill="none" stroke="#9A5B47" stroke-width="8" stroke-linecap="round"/>
+          <!-- Subtle label -->
+          <text x="400" y="925" text-anchor="middle" fill="#FFFFFF" opacity="0.5" font-family="sans-serif" font-size="22">${label}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const SAMPLES = [
+      createSampleSvg('#CBD5E1', '#64748B', '#1E293B', '#F8FAFC', '#E8B89A', '#1E1B18', 'Sampel Eksekutif'),
+      createSampleSvg('#FDE68A', '#D97706', '#334155', '#FFFFFF', '#E5B293', '#3F2A1D', 'Sampel Founder'),
+      createSampleSvg('#93C5FD', '#1D4ED8', '#0F172A', '#F1F5F9', '#D9A07E', '#111827', 'Sampel Formal'),
+    ];
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // Rasio Kanvas Pratinjau
+    function getRatioDimensions(maxW = 460, maxH = 500) {
+      const [rw, rh] = state.ratio.split(':').map(Number);
+      let w = maxW;
+      let h = (w * rh) / rw;
+      if (h > maxH) {
+        h = maxH;
+        w = (h * rw) / rh;
+      }
+      return { w: Math.round(w), h: Math.round(h) };
+    }
+
+    // Gambar inti ke sebuah context (dipakai untuk pratinjau & ekspor)
+    function drawPortrait(ctx, width, height, applyEdits, addWatermark = false) {
+      ctx.save();
+      ctx.clearRect(0, 0, width, height);
+
+      // Background studio (hanya untuk mode After)
+      if (applyEdits && state.bg !== 'original') {
+        if (state.bg === 'gradient') {
+          const grad = ctx.createLinearGradient(0, 0, width, height);
+          grad.addColorStop(0, '#1E3A8A');
+          grad.addColorStop(1, '#3B82F6');
+          ctx.fillStyle = grad;
+        } else {
+          ctx.fillStyle = state.bg;
+        }
+        ctx.fillRect(0, 0, width, height);
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      if (state.image && state.image.naturalWidth > 0) {
+        const iw = state.image.naturalWidth;
+        const ih = state.image.naturalHeight;
+        // Cover scaling + zoom
+        const scale = Math.max(width / iw, height / ih) * state.zoom;
+        const drawW = iw * scale;
+        const drawH = ih * scale;
+        const dx = (width - drawW) / 2 + state.panX * (width / 400);
+        const dy = (height - drawH) / 2 + state.panY * (height / 400);
+
+        if (applyEdits) {
+          const blurPx = (state.smooth / 100) * 1.4;
+          const contrastVal = state.contrast + state.clarity * 0.25;
+          const saturateVal = 100 + state.warmth * 0.8 + state.clarity * 0.1;
+          ctx.filter = `brightness(${state.brightness}%) contrast(${contrastVal}%) saturate(${saturateVal}%) blur(${blurPx}px)`;
+        } else {
+          ctx.filter = 'none';
+        }
+
+        // Jika ganti latar aktif, gunakan vignette studio ringan
+        if (applyEdits && state.bg !== 'original') {
+          ctx.globalAlpha = state.bgBlur ? 0.88 : 0.92;
+        }
+        ctx.drawImage(state.image, dx, dy, drawW, drawH);
+        ctx.filter = 'none';
+        ctx.globalAlpha = 1;
+
+        // Warmth color overlay
+        if (applyEdits && state.warmth !== 0) {
+          ctx.fillStyle = state.warmth > 0
+            ? `rgba(255, 165, 60, ${Math.abs(state.warmth) / 260})`
+            : `rgba(80, 140, 255, ${Math.abs(state.warmth) / 260})`;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        // Vignette studio halus di tepi untuk memfokuskan subjek
+        if (applyEdits && state.bg !== 'original') {
+          const rad = ctx.createRadialGradient(
+            width / 2, height * 0.42, width * 0.25,
+            width / 2, height / 2, Math.max(width, height) * 0.72
+          );
+          rad.addColorStop(0, 'rgba(0,0,0,0)');
+          rad.addColorStop(1, state.bg === '#FFFFFF' ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.28)');
+          ctx.fillStyle = rad;
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
+
+      // Watermark opsional
+      if (addWatermark) {
+        ctx.font = `600 ${Math.max(12, Math.round(width * 0.024))}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+        ctx.shadowBlur = 4;
+        ctx.textAlign = 'right';
+        ctx.fillText('StudioPotret AI', width - Math.round(width * 0.03), height - Math.round(height * 0.03));
+      }
+
+      ctx.restore();
+    }
+
+    // Update Pratinjau Kanvas & Split Clip
+    function render() {
+      const { w, h } = getRatioDimensions();
+      canvasAfter.width = w;
+      canvasAfter.height = h;
+      canvasBefore.width = w;
+      canvasBefore.height = h;
+      previewContainer.style.width = w + 'px';
+      previewContainer.style.height = h + 'px';
+
+      drawPortrait(ctxAfter, w, h, true, false);
+      drawPortrait(ctxBefore, w, h, false, false);
+
+      updateSplitClip();
+      updatePromptText();
+      if (state.viewMode === 'grid') {
+        renderPresetGrid();
+      }
+    }
+
+    // Render Mode Grid 4-Preset untuk perbandingan cepat
+    function renderPresetGrid() {
+      const container = document.getElementById('presetGridCards');
+      container.innerHTML = '';
+      const saved = { ...state };
+
+      Object.entries(PRESETS).forEach(([key, p]) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `group text-left bg-white rounded-xl p-2 border transition shadow-sm hover:shadow-md ${
+          state.preset === key ? 'border-accent ring-1 ring-accent' : 'border-line hover:border-accent'
+        }`;
+
+        const thumbCanvas = document.createElement('canvas');
+        thumbCanvas.width = 240;
+        thumbCanvas.height = 300;
+        thumbCanvas.className = 'w-full h-auto rounded-lg block bg-canvas';
+
+        // Terapkan sementara untuk menggambar thumbnail
+        state.bg = p.bg;
+        state.bgBlur = p.bgBlur;
+        state.brightness = p.brightness;
+        state.contrast = p.contrast;
+        state.warmth = p.warmth;
+        state.clarity = p.clarity;
+        state.smooth = p.smooth;
+        drawPortrait(thumbCanvas.getContext('2d'), 240, 300, true, false);
+
+        const label = document.createElement('div');
+        label.className = 'mt-2 flex items-center justify-between';
+        label.innerHTML = `<span class="text-xs font-bold text-ink group-hover:text-accent">${p.name}</span><span class="text-[10px] text-muted">${p.ratio}</span>`;
+
+        card.appendChild(thumbCanvas);
+        card.appendChild(label);
+        card.addEventListener('click', () => {
+          applyPreset(key);
+          state.viewMode = 'single';
+          toggleGridUI();
+        });
+        container.appendChild(card);
+      });
+
+      // Kembalikan state asli
+      state.bg = saved.bg;
+      state.bgBlur = saved.bgBlur;
+      state.brightness = saved.brightness;
+      state.contrast = saved.contrast;
+      state.warmth = saved.warmth;
+      state.clarity = saved.clarity;
+      state.smooth = saved.smooth;
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      state.preset = key;
+      state.bg = p.bg;
+      state.bgBlur = p.bgBlur;
+      state.brightness = p.brightness;
+      state.contrast = p.contrast;
+      state.warmth = p.warmth;
+      state.clarity = p.clarity;
+      state.smooth = p.smooth;
+      state.ratio = p.ratio;
+      state.styleTag = p.styleTag;
+      syncControlsUI();
+      render();
+      showToast(`Preset "${p.name}" diterapkan`);
+    }
+
+    function toggleGridUI() {
+      const single = document.getElementById('singlePreviewStage');
+      const grid = document.getElementById('gridPreviewStage');
+      const btn = document.getElementById('btnToggleGrid');
+      const isGrid = state.viewMode === 'grid';
+      single.classList.toggle('hidden', isGrid);
+      grid.classList.toggle('hidden', !isGrid);
+      btn.classList.toggle('border-accent', isGrid);
+      btn.classList.toggle('bg-blue-50', isGrid);
+      btn.classList.toggle('text-accent', isGrid);
+      if (isGrid) renderPresetGrid();
+    }
+
+    function updateSplitClip() {
+      const pct = Math.max(0, Math.min(100, state.splitPos * 100));
+      canvasBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      splitLine.style.left = `${pct}%`;
+    }
+
+    // AI Prompt Builder (ID & EN)
+    function updatePromptText() {
+      const presetInfo = PRESETS[state.preset] || PRESETS.cv;
+      const bgLabel = state.bg === 'original' ? 'natural studio background' : (state.bg === 'gradient' ? 'soft corporate blue gradient studio backdrop' : `clean solid ${state.bg} studio backdrop`);
+      const bgLabelID = state.bg === 'original' ? 'latar studio natural' : (state.bg === 'gradient' ? 'latar gradasi biru korporat lembut' : `latar studio warna ${state.bg} yang bersih`);
+
+      if (state.promptLang === 'id') {
+        promptOutput.value = `Ubah foto ini menjadi potret profesional untuk kebutuhan ${presetInfo.name}. Pertahankan kemiripan wajah asli secara akurat, ekspresi tenang dan percaya diri. Kenakan ${state.styleTag.toLowerCase()} yang rapi. Gunakan ${bgLabelID}, pencahayaan studio lembut merata (softbox), ketajaman mata tinggi, tekstur kulit natural (tidak berlebihan/plastik), rasio ${state.ratio}, framing dada ke atas, kualitas fotografi editorial resolusi tinggi.`;
+      } else {
+        promptOutput.value = `Transform this photo into a professional portrait suitable for ${presetInfo.name}. Preserve exact facial likeness and identity with a calm, confident expression. Wearing neat ${state.styleTag}. Set against a ${bgLabel}, soft even studio softbox lighting, crisp eye sharpness, natural realistic skin texture (no plastic smoothing), ${state.ratio} aspect ratio, chest-up framing, high-resolution editorial photography quality.`;
+      }
+    }
+
+    // Sinkronisasi UI Kontrol
+    function syncControlsUI() {
+      document.getElementById('ctrlBrightness').value = state.brightness;
+      document.getElementById('valBrightness').textContent = state.brightness + '%';
+      document.getElementById('ctrlContrast').value = state.contrast;
+      document.getElementById('valContrast').textContent = state.contrast + '%';
+      document.getElementById('ctrlWarmth').value = state.warmth;
+      document.getElementById('valWarmth').textContent = state.warmth;
+      document.getElementById('ctrlClarity').value = state.clarity;
+      document.getElementById('valClarity').textContent = state.clarity + '%';
+      document.getElementById('ctrlSmooth').value = state.smooth;
+      document.getElementById('valSmooth').textContent = state.smooth + '%';
+      document.getElementById('ctrlZoom').value = Math.round(state.zoom * 100);
+      document.getElementById('valZoom').textContent = Math.round(state.zoom * 100) + '%';
+      document.getElementById('bgBlurToggle').checked = state.bgBlur;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = btn.dataset.preset === state.preset;
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('bg-blue-50/70', active);
+        btn.classList.toggle('border-line', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        const active = btn.dataset.ratio === state.ratio;
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('bg-blue-50', active);
+        btn.classList.toggle('text-accent', active);
+        btn.classList.toggle('border-line', !active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        const active = btn.dataset.style === state.styleTag;
+        btn.classList.toggle('border-accent', active);
+        btn.classList.toggle('bg-blue-50', active);
+        btn.classList.toggle('text-accent', active);
+        btn.classList.toggle('border-line', !active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+
+      document.querySelectorAll('.bg-btn').forEach(btn => {
+        const active = btn.dataset.bg === state.bg;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-accent', active);
+        btn.classList.toggle('ring-offset-1', active);
+      });
+    }
+
+    // Load Gambar dari URL / Data URL
+    function loadImageSrc(src) {
+      const img = new Image();
+      img.onload = () => {
+        state.image = img;
+        state.panX = 0;
+        state.panY = 0;
+        render();
+      };
+      img.src = src;
+    }
+
+    // Event Listeners: Upload & Drag-drop
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+
+    function handleFile(file) {
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showToast('Format harus JPG, PNG, atau WEBP');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('Ukuran file maksimal 10 MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        loadImageSrc(e.target.result);
+        showToast('Foto berhasil dimuat!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.classList.add('border-accent', 'bg-blue-50/60');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-accent', 'bg-blue-50/60');
+    });
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('border-accent', 'bg-blue-50/60');
+      handleFile(e.dataTransfer.files[0]);
+    });
+
+    // Sampel Bawaan
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.sample);
+        loadImageSrc(SAMPLES[idx]);
+        showToast('Foto sampel dimuat');
+      });
+    });
+
+    // Preset 1-Klik
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    // Toggle Mode Grid 4-Preset
+    document.getElementById('btnToggleGrid').addEventListener('click', () => {
+      state.viewMode = state.viewMode === 'single' ? 'grid' : 'single';
+      toggleGridUI();
+    });
+
+    // Background Swatches
+    document.querySelectorAll('.bg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bg = btn.dataset.bg;
+        syncControlsUI();
+        render();
+      });
+    });
+
+    // Toggle Blur Latar
+    document.getElementById('bgBlurToggle').addEventListener('change', e => {
+      state.bgBlur = e.target.checked;
+      render();
+    });
+
+    // Sliders: Pencahayaan, Koreksi & Zoom
+    const sliderBindings = [
+      { id: 'ctrlBrightness', key: 'brightness', valId: 'valBrightness', suffix: '%' },
+      { id: 'ctrlContrast', key: 'contrast', valId: 'valContrast', suffix: '%' },
+      { id: 'ctrlWarmth', key: 'warmth', valId: 'valWarmth', suffix: '' },
+      { id: 'ctrlClarity', key: 'clarity', valId: 'valClarity', suffix: '%' },
+      { id: 'ctrlSmooth', key: 'smooth', valId: 'valSmooth', suffix: '%' },
+    ];
+    sliderBindings.forEach(({ id, key, valId, suffix }) => {
+      document.getElementById(id).addEventListener('input', e => {
+        state[key] = Number(e.target.value);
+        document.getElementById(valId).textContent = state[key] + suffix;
+        render();
+      });
+    });
+
+    document.getElementById('ctrlZoom').addEventListener('input', e => {
+      const pct = Number(e.target.value);
+      state.zoom = pct / 100;
+      document.getElementById('valZoom').textContent = pct + '%';
+      render();
+    });
+
+    // Rasio Crop
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.ratio = btn.dataset.ratio;
+        syncControlsUI();
+        render();
+      });
+    });
+
+    document.getElementById('guideToggle').addEventListener('change', e => {
+      guideOverlay.classList.toggle('hidden', !e.target.checked);
+    });
+
+    // Style Tags
+    document.querySelectorAll('.style-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.styleTag = btn.dataset.style;
+        syncControlsUI();
+        updatePromptText();
+      });
+    });
+
+    // Prompt Language Switch
+    document.querySelectorAll('.prompt-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.promptLang = btn.dataset.lang;
+        document.querySelectorAll('.prompt-lang-btn').forEach(b => {
+          const active = b.dataset.lang === state.promptLang;
+          b.classList.toggle('bg-white', active);
+          b.classList.toggle('text-accent', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-muted', !active);
+        });
+        updatePromptText();
+      });
+    });
+
+    // Copy Prompt
+    document.getElementById('btnCopyPrompt').addEventListener('click', () => {
+      promptOutput.select();
+      document.execCommand('copy');
+      showToast('Prompt AI berhasil disalin!');
+    });
+
+    // Interaksi Split-Slider (Mouse & Touch)
+    function updateSplitFromClientX(clientX) {
+      const rect = previewContainer.getBoundingClientRect();
+      state.splitPos = Math.max(0.02, Math.min(0.98, (clientX - rect.left) / rect.width));
+      updateSplitClip();
+    }
+
+    splitHandle.addEventListener('mousedown', e => {
+      e.stopPropagation();
+      state.isDraggingSplit = true;
+    });
+    splitHandle.addEventListener('touchstart', e => {
+      e.stopPropagation();
+      state.isDraggingSplit = true;
+    }, { passive: true });
+
+    // Interaksi Pan Foto di Kanvas
+    previewContainer.addEventListener('mousedown', e => {
+      if (state.isDraggingSplit) return;
+      state.isDraggingPan = true;
+      state.dragStartX = e.clientX - state.panX;
+      state.dragStartY = e.clientY - state.panY;
+    });
+    window.addEventListener('mousemove', e => {
+      if (state.isDraggingSplit) {
+        updateSplitFromClientX(e.clientX);
+      } else if (state.isDraggingPan) {
+        state.panX = e.clientX - state.dragStartX;
+        state.panY = e.clientY - state.dragStartY;
+        render();
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      state.isDraggingSplit = false;
+      state.isDraggingPan = false;
+    });
+
+    window.addEventListener('touchmove', e => {
+      if (state.isDraggingSplit && e.touches[0]) {
+        updateSplitFromClientX(e.touches[0].clientX);
+      } else if (state.isDraggingPan && e.touches[0]) {
+        state.panX = e.touches[0].clientX - state.dragStartX;
+        state.panY = e.touches[0].clientY - state.dragStartY;
+        render();
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      state.isDraggingSplit = false;
+      state.isDraggingPan = false;
+    });
+
+    // Sentuhan untuk pan foto di perangkat mobile
+    previewContainer.addEventListener('touchstart', e => {
+      if (state.isDraggingSplit || !e.touches[0]) return;
+      state.isDraggingPan = true;
+      state.dragStartX = e.touches[0].clientX - state.panX;
+      state.dragStartY = e.touches[0].clientY - state.panY;
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      state.isDraggingSplit = false;
+    });
+
+    // Ekspor / Unduh Hasil Resolusi Tinggi
+    document.getElementById('btnDownload').addEventListener('click', () => {
+      const format = document.getElementById('exportFormat').value;
+      const sizeOpt = document.getElementById('exportSize').value;
+      const watermark = document.getElementById('watermarkToggle').checked;
+
+      const [rw, rh] = state.ratio.split(':').map(Number);
+      let outW = 1080;
+      if (sizeOpt === '2048') outW = 2048;
+      if (sizeOpt === 'original') outW = Math.max(800, state.image.naturalWidth || 1080);
+      const outH = Math.round((outW * rh) / rw);
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = outW;
+      exportCanvas.height = outH;
+      const exportCtx = exportCanvas.getContext('2d');
+      drawPortrait(exportCtx, outW, outH, true, watermark);
+
+      const ext = format === 'image/png' ? 'png' : 'jpg';
+      const link = document.createElement('a');
+      link.download = `StudioPotretAI-${state.preset}-${Date.now()}.${ext}`;
+      link.href = exportCanvas.toDataURL(format, 0.94);
+      link.click();
+      showToast('Potret profesional berhasil diunduh!');
+    });
+
+    // Reset
+    document.getElementById('btnResetTop').addEventListener('click', () => {
+      state.preset = 'cv';
+      state.bg = 'original';
+      state.bgBlur = false;
+      state.brightness = 100;
+      state.contrast = 100;
+      state.warmth = 0;
+      state.clarity = 0;
+      state.smooth = 0;
+      state.ratio = '1:1';
+      state.styleTag = 'Jas Navy Formal';
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      state.splitPos = 0.5;
+      document.getElementById('guideToggle').checked = false;
+      guideOverlay.classList.add('hidden');
+      syncControlsUI();
+      render();
+      showToast('Pengaturan dikembalikan ke awal');
+    });
+
+    // Inisialisasi Awal
+    window.addEventListener('load', () => {
+      document.getElementById('sampleThumb0').src = SAMPLES[0];
+      document.getElementById('sampleThumb1').src = SAMPLES[1];
+      document.getElementById('sampleThumb2').src = SAMPLES[2];
+      loadImageSrc(SAMPLES[0]);
+      syncControlsUI();
+    });
+  </script>
+</body>
+</html>
